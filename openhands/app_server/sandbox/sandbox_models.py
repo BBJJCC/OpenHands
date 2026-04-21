@@ -53,6 +53,10 @@ class SandboxInfo(BaseModel):
             'not return urls.'
         ),
     )
+    working_dir: str | None = Field(
+        default=None,
+        description='Default working directory for conversations in this sandbox.',
+    )
     created_at: datetime = Field(default_factory=utc_now)
 
 
