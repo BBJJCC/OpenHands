@@ -219,6 +219,9 @@ class TestProcessSandboxService:
             # Verify
             assert result is not None
             assert result.id == 'custom_sandbox_id'
+            assert result.working_dir == os.path.join(
+                process_sandbox_service.base_working_dir, 'custom_sandbox_id'
+            )
 
     @patch('psutil.Process')
     def test_get_process_status_paused(
